@@ -34,15 +34,26 @@
 3. 清除 memory 时，不影响任务历史。
 4. 每执行一次任务，task_count 增加 1。
 
-## day02 函数、模块、装饰器
+## Day 02：Python 类型系统与数据结构
+重点看「数据类型、容器、类型注解」
 
-## day03 JSON、Pydantic
+Python      Java        示例
+str         string      "hello"
+int         int/Integer  100
+float       double      3.14
+bool        boolean     True
+list        ArrayList   [1,2,3]
+tuple       不完全对应   (1,2,3)
+dict        HashMap     {"name":"tom"}
+set         HashSet     {1,2,3}
 
-## day04 HTTP、REST API
+### 请完成下面 5 项：
+1. 给 Agent 所有方法增加参数和返回值类型注解。
+2. 给 memory 和 task_history 增加类型注解。
+3. 增加 skills 属性，类型为 list[str]。
+4. 增加 agent_info 属性，类型为 dict[str, str]。
+5. 增加 add_skill() 方法和 show_skills() 方法。
 
-## day05 Asyncio
 
-## day06 Git、GitHub
 
-## day07 综合复习
 
