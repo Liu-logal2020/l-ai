@@ -1,6 +1,5 @@
 import time
 from functools import wraps
-from time import sleep
 
 
 def log_decorator(func):
@@ -8,11 +7,16 @@ def log_decorator(func):
     def wrapper(*args, **kwargs):
         start_time = time.perf_counter()
         print(f"任务开始：{func.__name__}")
-        result = func(*args, **kwargs)
-        print(f"任务完成：{func.__name__}")
-        end_time = time.perf_counter()
-        print(f"任务{func.__name__}执行耗时：{end_time - start_time}")
-        return result
+        try:
+            result = func(*args, **kwargs)
+            print(f"任务完成：{func.__name__}")
+            return result
+        except Exception as e:
+            print(f"任务失败：{func.__name__}，原因：{e}")
+            raise
+        finally:
+            end_time = time.perf_counter()
+            print(f"任务{func.__name__}执行耗时：{end_time - start_time:.4f}秒")
 
     return wrapper
 
@@ -25,12 +29,12 @@ class Agent:
         self._task_count = 0
         self.task_history: list[str] = []
         self.skills: list[str] = []
-        self.agent_info: dict[str, str] = {}
+        self.agent_info: dict[str, object] = {}
 
     def add_skill(self, skill: str) -> None:
         self.skills.append(skill)
 
-    def add_skills(self, *args) -> None:
+    def add_skills(self, *args: str) -> None:
         self.skills.extend(args)
 
     def show_skills(self) -> list[str]:
@@ -56,7 +60,7 @@ class Agent:
 
     @log_decorator
     def execute_task(self, task: str) -> None:
-        sleep(1)
+        time.sleep(1)
         # print(f"{self.name}正在执行任务：{task}")
         self.remember(f"已完成任务：{task}")
         self.task_history.append(task)  # 1. 增加 task_history 属性，保存所有执行过的任务。
@@ -67,7 +71,7 @@ class Agent:
         # return self.task_history 这样写外部拿到的是原始列表，可以直接修改Agent内部数据
         return self.task_history.copy()
 
-    def set_config(self, **kwargs):
+    def set_config(self, **kwargs: object) -> None:
         self.agent_info.update(kwargs)
 
 
