@@ -54,6 +54,16 @@ set         HashSet     {1,2,3}
 4. 增加 agent_info 属性，类型为 dict[str, str]。
 5. 增加 add_skill() 方法和 show_skills() 方法。
 
+## Day 03：Python 函数进阶
+
+@overload
+def sorted(
+    iterable: Iterable[SupportsRichComparisonT], /, *, key: None = None, reverse: bool = False
+) -> list[SupportsRichComparisonT]: ...
+- `/`：`iterable` 只能位置传参；
+- `*`：`key`、`reverse` 必须关键字传参；
+- `SupportsRichComparisonT`：元素必须支持比较；
+- `@overload`：只用于类型检查，不改变运行时逻辑。
 
 
 
