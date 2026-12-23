@@ -119,3 +119,77 @@ execute_task = decorator(execute_task)
 2. decorator() 接收原函数，返回 wrapper。
 ```
 
+## Day 04：Python 异常处理、模块与包管理
+
+1. Python 异常处理：try、except、else、finally
+2. 自定义异常：设计 Agent 专属异常
+3. 模块与包：import、from、init.py
+4. 虚拟环境：venv、pip
+5. 实战：将 Agent 拆分为多个 Python 文件
+
+
+项目结构
+ai_agent/
+    __init__.py
+    agent.py
+    tools.py
+    exceptions.py
+main.py
+requirements.txt
+
+### import
+避免循环导入
+```python
+# 导入整个模块
+import time
+
+# 导入模块中的指定内容
+from time import sleep
+
+# 导入并起别名
+import time as t
+
+# 导入多个指定内容
+from time import sleep, perf_counter
+```
+
+### 模块
+-m ：按照模块名称运行，而不是直接按照文件路径运行
+python -m agent_project.main
+
+```bash
+python agent_project/main.py
+__name__: __main__
+__package__: None
+__file__: ~/l-ai/agent_project/main.py
+
+python -m agent_project.main.py 
+__name__: agent_project.main
+__package__: agent_project
+__file__: ~/agent_project/main.py
+/opt/miniconda3/envs/l-ai/bin/python: Error while finding module specification for 'agent_project.main.py' (ModuleNotFoundError: __path__ attribute not found on 'agent_project.main' while trying to find 'agent_project.main.py'). Try using 'agent_project.main' instead of 'agent_project.main.py' as the module name.
+
+
+from agent_project.week01.agent import Agent 
+请从当前能找到的顶层目录中，找到agent_project文件夹，再进入到week01，最后找到agent.py，把里面的agent导入进来
+
+python -m agent_project.main
+我要运行的是一个叫agent_project.main的模块，请从当前项目目录开始寻找
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
