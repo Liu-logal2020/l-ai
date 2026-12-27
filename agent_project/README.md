@@ -200,8 +200,13 @@ python -m agent_project.main
 Python对协程的支持是通过generator实现的
 
 
-
-
+## Day 07：异步 HTTP 请求（Async HTTP）
+- 理解 requests 和 httpx 的区别。
+- [ ] 学会使用 httpx.AsyncClient。
+- [ ] 掌握异步 GET 和 POST。
+- [ ] 使用 asyncio.gather() 并发请求多个 API。
+- [ ] 掌握超时与异常处理。
+- [ ] 实现一个并发 API 工具调用器。
 
 
 
