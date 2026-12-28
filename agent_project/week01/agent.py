@@ -1,5 +1,7 @@
+from week02.models import ALLOWED_TRANSITIONS
 from .decorators import log_decorator
 from .exceptions import TaskExecutionException, AgentConfigException
+from ..week02.models import AgentTask, TaskStatus
 
 
 class Agent:
@@ -13,7 +15,7 @@ class Agent:
         self.role = role
         self.memory: list[str] = []
         self._task_count = 0
-        self.task_history: list[str] = []
+        self.task_history: list[AgentTask] = []
         self.skills: list[str] = []
         self.agent_info: dict[str, object] = {}
 
@@ -56,16 +58,45 @@ class Agent:
 
         # 3. 更新状态
         self.remember(f"已完成任务：{task}")
-        self.task_history.append(task)
+        # self.task_history.append(task)
         self._task_count += 1
         return result
 
-    def show_task_history(self) -> list[str]:  # 2. 增加 show_task_history() 方法，展示任务历史。
+    def add_task(self, task: AgentTask) -> None:
+        if self.get_task_by_id(task.task_id) is not None:
+            raise TaskExecutionException(f"任务ID：{task.task_id}已存在")
+
+        self.task_history.append(task)
+
+    def show_task_history(self) -> list[dict[str, object]]:  # 2. 增加 show_task_history() 方法，展示任务历史。
         # return self.task_history 这样写外部拿到的是原始列表，可以直接修改Agent内部数据
-        return self.task_history.copy()
+        return [task.model_dump() for task in self.task_history]
 
     def set_config(self, **kwargs: object) -> None:
         self.agent_info.update(kwargs)
+
+    def get_task_by_id(self, task_id: int) -> AgentTask | None:
+        for task in self.task_history:
+            if task.task_id == task_id:
+                return task
+        return None
+
+    def update_task_status(self, task_id: int, status: TaskStatus, result: str = "") -> bool:
+        task = self.get_task_by_id(task_id)
+
+        if task is None:
+            return False
+
+        allowed = ALLOWED_TRANSITIONS[task.status]
+
+        if status not in allowed:
+            raise TaskExecutionException(
+                f"不允许从 {task.status} 转换到 {status}"
+            )
+
+        task.status = status
+        task.result = result
+        return True
 
 # agent = Agent("ResearchAgent", "研究助手")
 
